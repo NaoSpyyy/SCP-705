@@ -1,0 +1,479 @@
+<!DOCTYPE vxqqirifsgwkezjdc>
+<vxqqirifsgwkezjdc lang="pt-BR" data-osqfeyqeji="xrtquslp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RELATÓRIO DE TESTE - SCP-705</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --ayxaebwidgaxzbrz: #0f0f0f;
+            --vdcoyjkfrvymrqpi: #1c1c1c;
+            --kxwjzeeetolyvsak: #252525;
+            --bogfwutxhxwwypfj: #e0e0e0;
+            --yiajjvnpjhqxzxan: #909090;
+            --tqlphqdylccrlmtk: #8b1a1a;
+            --mrlanicphtrqftpa: #c42b2b;
+            --oynncnlprevwtbwh: #333;
+            --lrdqxnohaobrajrk: #2a1f1f;
+        }
+        
+        [data-osqfeyqeji="bqhkpbnv"] {
+            --ayxaebwidgaxzbrz: #d4d0c8;
+            --vdcoyjkfrvymrqpi: #e8e4dc;
+            --kxwjzeeetolyvsak: #f0ece4;
+            --bogfwutxhxwwypfj: #1a1a1a;
+            --yiajjvnpjhqxzxan: #555;
+            --tqlphqdylccrlmtk: #8b0000;
+            --mrlanicphtrqftpa: #a00000;
+            --oynncnlprevwtbwh: #999;
+            --lrdqxnohaobrajrk: #e5ddd0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ayxaebwidgaxzbrz);
+            color: var(--bogfwutxhxwwypfj);
+            line-height: 1.6;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Header Fixo */
+        .cjsrehhkjmeuxhjwed {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--tqlphqdylccrlmtk);
+            padding: 15px 0;
+            z-index: 100;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        [data-osqfeyqeji="bqhkpbnv"] .cjsrehhkjmeuxhjwed {
+            background: rgba(212, 208, 200, 0.95);
+        }
+        
+        .cwychcmeeyqwjqvyfj {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cydpgpkhmlonxxnino {
+            background: transparent;
+            border: 1px solid var(--tqlphqdylccrlmtk);
+            color: var(--mrlanicphtrqftpa);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+        
+        .cydpgpkhmlonxxnino:hover {
+            background: var(--tqlphqdylccrlmtk);
+            color: white;
+        }
+        
+        /* Container Principal */
+        .cldcdbchgzbfktmqld {
+            max-width: 900px;
+            margin: 100px auto 60px;
+            background: var(--vdcoyjkfrvymrqpi);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        /* Canto dobrado efeito */
+        .cldcdbchgzbfktmqld::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 60px 60px 0;
+            border-color: transparent var(--tqlphqdylccrlmtk) transparent transparent;
+            opacity: 0.3;
+        }
+        
+        /* Cabeçalho do Documento */
+        .cyaehmjkekiemektgo {
+            padding: 50px 60px 30px;
+            border-bottom: 3px double var(--oynncnlprevwtbwh);
+            position: relative;
+        }
+        
+        .cnzjtosdbmxytnzkla {
+            display: inline-block;
+            background: var(--tqlphqdylccrlmtk);
+            color: white;
+            padding: 5px 15px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            transform: rotate(-1deg);
+        }
+        
+        .cpfkhlsfjwtmkzykrp {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .cxmgyspyehjhzmzymm {
+            font-family: 'Source Code Pro', monospace;
+            color: var(--yiajjvnpjhqxzxan);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+        
+        /* Grid de Metadados */
+        .cdxjeulqzzyfpyhrac {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 1px;
+            background: var(--oynncnlprevwtbwh);
+            margin: 0 60px 40px;
+            border: 1px solid var(--oynncnlprevwtbwh);
+            font-size: 14px;
+        }
+        
+        .cdxjeulqzzyfpyhrac > div {
+            background: var(--vdcoyjkfrvymrqpi);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .cjrsvutsasirrpcpcc {
+            font-family: 'Source Code Pro', monospace;
+            font-weight: 600;
+            color: var(--yiajjvnpjhqxzxan);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            background: var(--kxwjzeeetolyvsak) !important;
+        }
+        
+        .cargo-note {
+            font-size: 11px;
+            color: var(--yiajjvnpjhqxzxan);
+            margin-left: 8px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        /* Seções */
+        .cauunspztlbqgtfsot {
+            padding: 0 60px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .ctifxcbmntdndqhlsm {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--tqlphqdylccrlmtk);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .crwoxxnztahslcopmc {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 12px;
+            color: var(--mrlanicphtrqftpa);
+            border: 1px solid var(--tqlphqdylccrlmtk);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .cjgmcbtuphrpjemvog {
+            text-align: justify;
+            margin-bottom: 18px;
+            line-height: 1.8;
+            color: var(--bogfwutxhxwwypfj);
+        }
+        
+        .cvatexwqywwhxzvfyl {
+            color: var(--mrlanicphtrqftpa);
+            font-weight: 600;
+            border-bottom: 1px dotted var(--tqlphqdylccrlmtk);
+            cursor: help;
+            transition: all 0.2s;
+        }
+        
+        .cvatexwqywwhxzvfyl:hover {
+            background: var(--lrdqxnohaobrajrk);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        /* Caixa de Alerta */
+        .cpeiydqhmkbhsdgbzr {
+            background: var(--lrdqxnohaobrajrk);
+            border-left: 4px solid var(--tqlphqdylccrlmtk);
+            padding: 25px 30px;
+            margin: 30px 0;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .cpeiydqhmkbhsdgbzr::before {
+            content: 'OBSERVAÇÃO DE TESTE';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--vdcoyjkfrvymrqpi);
+            padding: 0 10px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 10px;
+            color: var(--mrlanicphtrqftpa);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        
+        /* Status Badge */
+        .cqragcmihcmhyffifh {
+            background: var(--kxwjzeeetolyvsak);
+            border: 2px solid var(--tqlphqdylccrlmtk);
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .status-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #ffaa00;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        .cfsurlzrersnfuzddn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 26px;
+            border: 4px solid #2fa24f;
+            color: #39b85b;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transform: rotate(-8deg);
+            border-radius: 6px;
+            box-shadow: 0 0 0 2px rgba(47, 162, 79, 0.15) inset;
+            background: rgba(47, 162, 79, 0.05);
+            opacity: 0.95;
+        }
+
+        [data-osqfeyqeji="bqhkpbnv"] .cfsurlzrersnfuzddn {
+            color: #24853f;
+            border-color: #24853f;
+            background: rgba(36, 133, 63, 0.06);
+        }
+        
+        /* Rodapé */
+        .cuzozwkoeaxhftbzib {
+            margin-top: 60px;
+            padding: 30px 60px;
+            border-top: 1px solid var(--oynncnlprevwtbwh);
+            text-align: center;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 11px;
+            color: var(--yiajjvnpjhqxzxan);
+            letter-spacing: 1px;
+        }
+        
+        /* Animações sutis */
+        @keyframes kydaiqnaaabontu {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cauunspztlbqgtfsot {
+            animation: kydaiqnaaabontu 0.6s ease forwards;
+            opacity: 0;
+        }
+        
+        .cauunspztlbqgtfsot:nth-child(1) { animation-delay: 0.1s; }
+        .cauunspztlbqgtfsot:nth-child(2) { animation-delay: 0.2s; }
+        .cauunspztlbqgtfsot:nth-child(3) { animation-delay: 0.3s; }
+        .cauunspztlbqgtfsot:nth-child(4) { animation-delay: 0.4s; }
+        .cauunspztlbqgtfsot:nth-child(5) { animation-delay: 0.5s; }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .cldcdbchgzbfktmqld { margin: 80px 15px 40px; }
+            .cyaehmjkekiemektgo, .cauunspztlbqgtfsot { padding: 30px; }
+            .cdxjeulqzzyfpyhrac { margin: 0 30px 30px; }
+            .cpfkhlsfjwtmkzykrp { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cjsrehhkjmeuxhjwed">
+        <div class="cwychcmeeyqwjqvyfj">
+            <span>Fundação SCP — Segurar, Conter, Proteger</span>
+            <button class="cydpgpkhmlonxxnino" onclick="faihtpbnqceerdqiv()">ALTERAR TEMA</button>
+        </div>
+    </div>
+
+    <div class="cldcdbchgzbfktmqld">
+        <div class="cyaehmjkekiemektgo">
+            <div class="cnzjtosdbmxytnzkla">NÍVEL DE ACESSO 3 — RESTRITO</div>
+            <h1 class="cpfkhlsfjwtmkzykrp">Relatório de Teste</h1>
+            <div class="cxmgyspyehjhzmzymm">ITEM DESIGNADO: SCP-705 | DATA DO TESTE: 10/06</div>
+        </div>
+
+        <div class="cdxjeulqzzyfpyhrac">
+            <div class="cjrsvutsasirrpcpcc">Item</div>
+            <div>SCP-705 — “Militaristic Play-Doh”</div>
+
+            <div class="cjrsvutsasirrpcpcc">Classe</div>
+            <div>Euclid</div>
+
+            <div class="cjrsvutsasirrpcpcc">Data</div>
+            <div>10/06</div>
+
+            <div class="cjrsvutsasirrpcpcc">Responsável</div>
+            <div>Dra. Ivy Miller</div>
+
+            <div class="cjrsvutsasirrpcpcc">Equipe</div>
+            <div>Dra. Ivy Miller</div>
+
+            <div class="cjrsvutsasirrpcpcc">Sujeitos</div>
+            <div>0 sujeitos de teste</div>
+        </div>
+
+        <div class="cauunspztlbqgtfsot">
+            <div class="ctifxcbmntdndqhlsm">
+                <span class="crwoxxnztahslcopmc">01</span>
+                Objetivo
+            </div>
+            <p class="cjgmcbtuphrpjemvog">
+                Testar a resistência de uma amostra de <span class="cvatexwqywwhxzvfyl" title="Anomalia composta por massa de modelar organizada em estrutura militarizada">SCP-705</span> contra diferentes temperaturas de água.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                O teste foi conduzido para observar possíveis alterações físicas, perda de forma, desestruturação e capacidade de recuperação do material após exposição.
+            </p>
+        </div>
+
+        <div class="cauunspztlbqgtfsot">
+            <div class="ctifxcbmntdndqhlsm">
+                <span class="crwoxxnztahslcopmc">02</span>
+                Procedimento
+            </div>
+            <p class="cjgmcbtuphrpjemvog">
+                Inicialmente, foi solicitada diretamente a uma instância de SCP-705, identificada como <span class="cvatexwqywwhxzvfyl" title="Instância de comando observada dentro da organização de SCP-705">“Kommander”</span>, uma pequena porção de sua massa de modelar. A instância cooperou e entregou um recipiente contendo parte do material solicitado.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                Após a coleta, a amostra foi levada ao laboratório. O primeiro teste foi realizado com água em temperatura normal, resultando apenas em uma rachadura superficial, sem grandes alterações na estrutura da massa.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                Em seguida, a amostra foi colocada em água morna. Nesse estágio, o material apresentou leve amolecimento e perda parcial de sua forma original.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                Por fim, a amostra foi exposta a água quente. O material começou a se desfazer, porém, após algum tempo, iniciou um processo de retorno à sua forma normal, semelhante a um modo de resfriamento ou recuperação estrutural.
+            </p>
+        </div>
+
+        <div class="cauunspztlbqgtfsot">
+            <div class="ctifxcbmntdndqhlsm">
+                <span class="crwoxxnztahslcopmc">03</span>
+                Resultados
+            </div>
+            <p class="cjgmcbtuphrpjemvog">
+                A amostra de SCP-705 demonstrou baixa alteração quando exposta à água em temperatura normal. O dano observado se limitou a uma rachadura superficial, sem comprometimento significativo da estrutura.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                Durante a exposição à água morna, o material apresentou perda parcial de forma e leve amolecimento, indicando sensibilidade moderada ao aumento de temperatura.
+            </p>
+
+            <div class="cpeiydqhmkbhsdgbzr">
+                <p class="cjgmcbtuphrpjemvog" style="margin: 0; text-indent: 0;">
+                    A exposição à água quente causou desestruturação temporária da massa. Apesar disso, o efeito não se manteve de forma permanente, visto que a amostra iniciou recuperação gradual após determinado período.
+                </p>
+            </div>
+
+            <p class="cjgmcbtuphrpjemvog">
+                O comportamento observado sugere que SCP-705 pode sofrer deformação significativa sob calor, mas possui capacidade de reorganização física após a exposição.
+            </p>
+        </div>
+
+        <div class="cauunspztlbqgtfsot">
+            <div class="ctifxcbmntdndqhlsm">
+                <span class="crwoxxnztahslcopmc">04</span>
+                Conclusão
+            </div>
+            <p class="cjgmcbtuphrpjemvog">
+                SCP-705 aparenta ser vulnerável à água quente, porém o efeito não é permanente. A massa pode se desfazer temporariamente, mas tende a retornar à sua forma normal após determinado período.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                Água em temperatura normal demonstrou impacto mínimo, enquanto água morna causou amolecimento e deformação parcial. A água quente apresentou o maior efeito observado durante o teste.
+            </p>
+            <p class="cjgmcbtuphrpjemvog">
+                Recomenda-se a realização de testes adicionais com controle de temperatura, tempo de exposição e massa total da amostra para avaliar os limites da recuperação estrutural.
+            </p>
+
+            <div class="cqragcmihcmhyffifh">
+                <div style="font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--yiajjvnpjhqxzxan); letter-spacing: 2px; margin-bottom: 10px;">STATUS DO TESTE</div>
+                <div class="cfsurlzrersnfuzddn">SUCESSO</div>
+                <p style="margin-top: 18px; font-size: 13px; color: var(--yiajjvnpjhqxzxan);">
+                    Nenhum sujeito de teste utilizado. Amostra recuperada após exposição.
+                </p>
+            </div>
+        </div>
+
+        <div class="cuzozwkoeaxhftbzib">
+            <div style="margin-bottom: 10px;">FIM DO DOCUMENTO</div>
+            <div style="opacity: 0.6; font-size: 10px;">
+                ESTE DOCUMENTO É PROPRIEDADE DA FUNDAÇÃO SCP<br>
+                ACESSO NÃO AUTORIZADO SERÁ LOCALIZADO E PUNIDO.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function faihtpbnqceerdqiv() {
+            const vxqqirifsgwkezjdc = document.documentElement;
+            const vkoucuqblevxbykwi = vxqqirifsgwkezjdc.getAttribute('data-osqfeyqeji');
+            vxqqirifsgwkezjdc.setAttribute('data-osqfeyqeji', vkoucuqblevxbykwi === 'bqhkpbnv' ? 'xrtquslp' : 'bqhkpbnv');
+        }
+    </script>
+</body>
+</vxqqirifsgwkezjdc>
